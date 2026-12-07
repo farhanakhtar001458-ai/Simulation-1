@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Earth Environment & Machine Brain RL Simulation</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="viewport"></div>
+
+    <!-- Top Status & Speed Bar -->
+    <div class="top-bar">
+      <div class="top-card">
+        <span class="brand-title">Earth AI Brain</span>
+        <div class="energy-wrap" title="Rover Bio-Solar Energy">
+          <div class="energy-track">
+            <div id="energy-fill" class="energy-fill"></div>
+          </div>
+          <span id="energy-text">100%</span>
+        </div>
+        <span id="event-banner" class="event-pill">Initializing Earth...</span>
+      </div>
+
+      <div class="top-card">
+        <div class="speed-group">
+          <button data-speed="1">1x</button>
+          <button data-speed="3" class="active">3x</button>
+          <button data-speed="8">8x</button>
+          <button data-speed="15">15x</button>
+        </div>
+        <button id="btn-pause">Pause</button>
+        <button id="panel-toggle">Hide HUD</button>
+      </div>
+    </div>
+
+    <!-- Collapsible Machine Brain & Training HUD -->
+    <aside id="hud-panel" class="hud-panel">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Episode</div>
+          <div id="stat-episode" class="stat-val">1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Steps</div>
+          <div id="stat-steps" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Ep Reward</div>
+          <div id="stat-reward" class="stat-val">0.0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Best</div>
+          <div id="stat-best" class="stat-val">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Crystals</div>
+          <div id="stat-crystals" class="stat-val">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Explore ε</div>
+          <div id="stat-epsilon" class="stat-val">95%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">TD Loss</div>
+          <div id="stat-loss" class="stat-val">0.000</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Earth Time</div>
+          <div id="time-label" class="stat-val">07:40</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span>Live Neural Brain (16 → 32 → 24 → 5)</span>
+        <span class="legend-mini">Cyan +W · Rose -W · Gold Explore</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="net-canvas"></canvas>
+      </div>
+
+      <div class="section-header">
+        <span>Episode Reward Curve</span>
+        <span class="legend-mini">Blue Ep · Green Avg(6)</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="chart-canvas"></canvas>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-row">
+          <label for="algo-select">RL Algorithm</label>
+          <select id="algo-select">
+            <option value="dqn" selected>Double DQN (Replay)</option>
+            <option value="a2c">Actor-Critic (A2C)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label for="cam-select">Camera Mode</label>
+          <select id="cam-select">
+            <option value="follow" selected>Follow Rover</option>
+            <option value="orbit">Free Orbit</option>
+            <option value="top">Top-Down Map</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label for="tool-select">Tap Terrain Action</label>
+          <select id="tool-select">
+            <option value="orbit" selected>Orbit / Rotate Only</option>
+            <option value="crystal">Drop Bio-Crystal</option>
+            <option value="hazard">Place Hazard</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label>Day / Night Sun</label>
+          <div class="slider-row">
+            <button id="btn-daycycle" class="active">Auto</button>
+            <input id="time-slider" type="range" min="0" max="1" step="0.005" value="0.32" />
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-rays" class="active">Rays</button>
+        <button id="btn-explore">Boost ε</button>
+        <button id="btn-new-seed">New Earth</button>
+        <button id="btn-save-brain">Save</button>
+        <button id="btn-load-brain">Load</button>
+        <button id="btn-reset-brain" class="danger">Reset Brain</button>
+      </div>
+    </aside>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
