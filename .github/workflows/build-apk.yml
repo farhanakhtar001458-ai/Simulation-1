@@ -49,13 +49,37 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform 35 and build-tools
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms" || true
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          ls "$ANDROID_HOME/platforms"
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+        run: |
+          set +e
+          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo "Gradle build failed (exit $status). Last 40 lines:"
+            tail -n 40 /tmp/gradle-build.log
+            echo "::group::Gradle failure output"
+            tail -n 40 /tmp/gradle-build.log | while IFS= read -r line; do
+              echo "::error::${line//%/\%25}"
+            done
+            echo "::endgroup::"
+            exit "$status"
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
