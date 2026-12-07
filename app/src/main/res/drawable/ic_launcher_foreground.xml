@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stylized Earth Sphere -->
+    <path
+        android:fillColor="#1E88B8"
+        android:pathData="M54,24a30,30 0 1,0 0,60a30,30 0 1,0 0,-60z" />
+    <!-- Continents -->
+    <path
+        android:fillColor="#4C9442"
+        android:pathData="M42,35c5,-3 13,-2 17,2c3,3 2,9 -2,12c-4,3 -11,4 -15,0c-3,-3 -4,-10 0,-14z" />
+    <path
+        android:fillColor="#397536"
+        android:pathData="M60,52c6,-2 14,1 16,6c2,5 -3,12 -9,13c-6,1 -11,-4 -11,-10c0,-4 1,-7 4,-9z" />
+    <!-- Glowing AI Brain Node & Orbit Ring -->
+    <path
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:pathData="M24,54a30,12 0 1,0 60,0a30,12 0 1,0 -60,0z" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M54,48a6,6 0 1,0 0,12a6,6 0 1,0 0,-12z" />
+</vector>

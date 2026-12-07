@@ -1,0 +1,64 @@
+name: Build Android APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js to vendor Three.js offline
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Vendor Three.js into Android assets for 100% offline APK
+        run: |
+          if [ -f app/src/main/assets/www/vendor/three.module.js ] && [ -f app/src/main/assets/www/vendor/jsm/controls/OrbitControls.js ]; then
+            echo "Vendored Three.js already present in assets — skipping download."
+          else
+            echo "Vendoring Three.js 0.170.0 into Android assets..."
+            mkdir -p /tmp/three-pkg app/src/main/assets/www/vendor/jsm/controls
+            npm --prefix /tmp/three-pkg install --no-save three@0.170.0
+            cp /tmp/three-pkg/node_modules/three/build/three.module.js app/src/main/assets/www/vendor/
+            cp /tmp/three-pkg/node_modules/three/examples/jsm/controls/OrbitControls.js app/src/main/assets/www/vendor/jsm/controls/
+          fi
+          node -e '
+            const fs = require("fs");
+            const p = "app/src/main/assets/www/index.html";
+            let html = fs.readFileSync(p, "utf8");
+            html = html.replace(
+              "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+              "./vendor/three.module.js"
+            ).replace(
+              "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+              "./vendor/jsm/"
+            );
+            fs.writeFileSync(p, html);
+            console.log("Import map now uses local vendor files (offline).");
+          '
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Earth-AI-Sim-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
